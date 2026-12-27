@@ -1,0 +1,412 @@
+package com.example.model
+
+import androidx.compose.ui.graphics.Color
+
+enum class AnimalCategory(val labelEn: String, val labelHi: String) {
+    ALL("All", "सभी"),
+    WILD("Jungle", "जंगल"),
+    FARM("Pets & Farm", "पालतू"),
+    INSECT("Insects", "कीड़े"),
+}
+
+enum class AnimalId {
+    CAT,
+    LION,
+    DOG,
+    PARROT,
+    CAMEL,
+    ZEBRA,
+    COW,
+    BUFFALO,
+    ELEPHANT,
+    MONKEY,
+    RABBIT,
+    TIGER,
+    BUTTERFLY,
+    ANT,
+    BEE,
+    SNAKE,
+}
+
+enum class TouchZone {
+    HEAD,
+    BELLY,
+    FEET,
+    BODY,
+}
+
+enum class LanguageMode(val labelEn: String, val labelHi: String) {
+    BOTH("Both", "दोनों"),
+    HINDI("हिंदी", "हिंदी"),
+    ENGLISH("English", "English"),
+}
+
+enum class AppScreen {
+    HOME,
+    STAGE,
+    QUIZ,
+    GUESS_SOUND,
+    TALKING_PARROT,
+    FRIENDS,
+    INSECT_WORLD,
+    PARENT_CONTROL,
+}
+
+enum class CharacterMood {
+    IDLE,
+    SOUND_PLAYING,
+    DANCING,
+    SLEEPING,
+    EATING,
+    LISTENING,
+    REPEATING,
+    HEAD_TAP,
+    BELLY_FALL,
+    FEET_HOP,
+    BODY_TICKLE,
+    HAPPY_JUMP,
+}
+
+data class TouchReactionMessage(
+    val textHi: String,
+    val textEn: String,
+    val mood: CharacterMood,
+)
+
+data class AnimalInfo(
+    val id: AnimalId,
+    val nameEn: String,
+    val nameHi: String,
+    val babyNameEn: String,
+    val babyNameHi: String,
+    val soundLabelEn: String,
+    val soundLabelHi: String,
+    val category: AnimalCategory,
+    val accentColor: Color,
+    val cardBg: Color,
+    val foodEn: String,
+    val foodHi: String,
+    val funFactEn: String,
+    val funFactHi: String,
+) {
+    fun displayName(lang: LanguageMode, isBaby: Boolean = false): String {
+        val en = if (isBaby) babyNameEn else nameEn
+        val hi = if (isBaby) babyNameHi else nameHi
+        return when (lang) {
+            LanguageMode.HINDI -> hi
+            LanguageMode.ENGLISH -> en
+            LanguageMode.BOTH -> "$en • $hi"
+        }
+    }
+}
+
+object AnimalCatalog {
+    val all: List<AnimalInfo> = listOf(
+        AnimalInfo(
+            id = AnimalId.LION,
+            nameEn = "Lion",
+            nameHi = "शेर",
+            babyNameEn = "Lion Cub",
+            babyNameHi = "नन्हा शेर",
+            soundLabelEn = "Roar!",
+            soundLabelHi = "दहाड़!",
+            category = AnimalCategory.WILD,
+            accentColor = Color(0xFFFF8C1A),
+            cardBg = Color(0xFFFFF0D4),
+            foodEn = "Yummy Meat",
+            foodHi = "स्वादिष्ट भोजन",
+            funFactEn = "The lion is the king of the jungle!",
+            funFactHi = "शेर जंगल का राजा होता है!",
+        ),
+        AnimalInfo(
+            id = AnimalId.CAT,
+            nameEn = "Cat",
+            nameHi = "बिल्ली",
+            babyNameEn = "Kitten",
+            babyNameHi = "नन्ही बिल्ली",
+            soundLabelEn = "Meow!",
+            soundLabelHi = "म्याऊं!",
+            category = AnimalCategory.FARM,
+            accentColor = Color(0xFFFF7A3D),
+            cardBg = Color(0xFFFFE9DE),
+            foodEn = "Warm Milk",
+            foodHi = "गर्म दूध",
+            funFactEn = "Cats love to purr when they are happy!",
+            funFactHi = "खुश होने पर बिल्ली म्याऊं और गुर्राहट करती है!",
+        ),
+        AnimalInfo(
+            id = AnimalId.DOG,
+            nameEn = "Dog",
+            nameHi = "कुत्ता",
+            babyNameEn = "Puppy",
+            babyNameHi = "पिल्ला",
+            soundLabelEn = "Woof Bark!",
+            soundLabelHi = "भौं भौं!",
+            category = AnimalCategory.FARM,
+            accentColor = Color(0xFFB3743B),
+            cardBg = Color(0xFFF6E6D6),
+            foodEn = "Crunchy Bone",
+            foodHi = "मजेदार बिस्कुट",
+            funFactEn = "Dogs wag their tails to say hello!",
+            funFactHi = "कुत्ता पूंछ हिलाकर नमस्ते कहता है!",
+        ),
+        AnimalInfo(
+            id = AnimalId.PARROT,
+            nameEn = "Parrot",
+            nameHi = "तोता",
+            babyNameEn = "Baby Parrot",
+            babyNameHi = "नन्हा तोता",
+            soundLabelEn = "Squawk! Hello!",
+            soundLabelHi = "टैं-टैं! मिट्ठू!",
+            category = AnimalCategory.FARM,
+            accentColor = Color(0xFF22B55A),
+            cardBg = Color(0xFFE0F8E9),
+            foodEn = "Green Chilli",
+            foodHi = "हरी मिर्च",
+            funFactEn = "Parrots love to copy your funny voice!",
+            funFactHi = "तोता आपकी प्यारी आवाज की नकल करता है!",
+        ),
+        AnimalInfo(
+            id = AnimalId.ELEPHANT,
+            nameEn = "Elephant",
+            nameHi = "हाथी",
+            babyNameEn = "Baby Elephant",
+            babyNameHi = "नन्हा हाथी",
+            soundLabelEn = "Trumpet!",
+            soundLabelHi = "चिंघाड़!",
+            category = AnimalCategory.WILD,
+            accentColor = Color(0xFF5D8AA8),
+            cardBg = Color(0xFFE3EEF5),
+            foodEn = "Sweet Sugarcane",
+            foodHi = "मीठा गन्ना",
+            funFactEn = "Elephants use their long trunk to drink and wave!",
+            funFactHi = "हाथी अपनी लंबी सूंड से पानी पीता है!",
+        ),
+        AnimalInfo(
+            id = AnimalId.MONKEY,
+            nameEn = "Monkey",
+            nameHi = "बंदर",
+            babyNameEn = "Baby Monkey",
+            babyNameHi = "नन्हा बंदर",
+            soundLabelEn = "Ooh Ooh Ah!",
+            soundLabelHi = "खीं खीं!",
+            category = AnimalCategory.WILD,
+            accentColor = Color(0xFFA05D2D),
+            cardBg = Color(0xFFF3E4D8),
+            foodEn = "Yellow Banana",
+            foodHi = "पीला केला",
+            funFactEn = "Monkeys love swinging on tree branches!",
+            funFactHi = "बंदर पेड़ों पर उछलना-कूदना पसंद करते हैं!",
+        ),
+        AnimalInfo(
+            id = AnimalId.COW,
+            nameEn = "Cow",
+            nameHi = "गाय",
+            babyNameEn = "Baby Calf",
+            babyNameHi = "बछड़ा",
+            soundLabelEn = "Moo!",
+            soundLabelHi = "रंभाना (मू)!",
+            category = AnimalCategory.FARM,
+            accentColor = Color(0xFF6B7280),
+            cardBg = Color(0xFFF2F3F5),
+            foodEn = "Fresh Grass",
+            foodHi = "हरी घास",
+            funFactEn = "Cows give us healthy sweet milk!",
+            funFactHi = "गाय हमें मीठा और पौष्टिक दूध देती है!",
+        ),
+        AnimalInfo(
+            id = AnimalId.BUFFALO,
+            nameEn = "Buffalo",
+            nameHi = "भैंस",
+            babyNameEn = "Baby Buffalo",
+            babyNameHi = "नन्ही भैंस",
+            soundLabelEn = "Deep Moo!",
+            soundLabelHi = "भारी मू!",
+            category = AnimalCategory.FARM,
+            accentColor = Color(0xFF475569),
+            cardBg = Color(0xFFE5EAF0),
+            foodEn = "Green Hay",
+            foodHi = "हरा चारा",
+            funFactEn = "Buffaloes love cooling off in water!",
+            funFactHi = "भैंस को पानी में नहाना बहुत अच्छा लगता है!",
+        ),
+        AnimalInfo(
+            id = AnimalId.TIGER,
+            nameEn = "Tiger",
+            nameHi = "बाघ",
+            babyNameEn = "Tiger Cub",
+            babyNameHi = "नन्हा बाघ",
+            soundLabelEn = "Growl Roar!",
+            soundLabelHi = "गुर्राहट!",
+            category = AnimalCategory.WILD,
+            accentColor = Color(0xFFF97316),
+            cardBg = Color(0xFFFFECDC),
+            foodEn = "Treat Bowl",
+            foodHi = "पसंदीदा भोजन",
+            funFactEn = "Every tiger has its own unique stripe pattern!",
+            funFactHi = "हर बाघ की धारियां अलग-अलग होती हैं!",
+        ),
+        AnimalInfo(
+            id = AnimalId.ZEBRA,
+            nameEn = "Zebra",
+            nameHi = "ज़ेब्रा",
+            babyNameEn = "Baby Zebra",
+            babyNameHi = "नन्हा ज़ेब्रा",
+            soundLabelEn = "Whinny!",
+            soundLabelHi = "हिनहिनाहट!",
+            category = AnimalCategory.WILD,
+            accentColor = Color(0xFF334155),
+            cardBg = Color(0xFFEEF2F6),
+            foodEn = "Meadow Grass",
+            foodHi = "मुलायम घास",
+            funFactEn = "Zebras wear stylish black and white stripes!",
+            funFactHi = "ज़ेब्रा की काली-सफेद धारियां बहुत सुंदर होती हैं!",
+        ),
+        AnimalInfo(
+            id = AnimalId.CAMEL,
+            nameEn = "Camel",
+            nameHi = "ऊंट",
+            babyNameEn = "Baby Camel",
+            babyNameHi = "नन्हा ऊंट",
+            soundLabelEn = "Grumble!",
+            soundLabelHi = "ऊंट की आवाज!",
+            category = AnimalCategory.WILD,
+            accentColor = Color(0xFFD9943B),
+            cardBg = Color(0xFFFDF0DA),
+            foodEn = "Desert Leaves",
+            foodHi = "ताजी पत्तियां",
+            funFactEn = "Camels are called the ship of the desert!",
+            funFactHi = "ऊंट को रेगिस्तान का जहाज कहते हैं!",
+        ),
+        AnimalInfo(
+            id = AnimalId.RABBIT,
+            nameEn = "Rabbit",
+            nameHi = "खरगोश",
+            babyNameEn = "Bunny",
+            babyNameHi = "नन्हा खरगोश",
+            soundLabelEn = "Squeak Hop!",
+            soundLabelHi = "क्यूं क्यूं!",
+            category = AnimalCategory.FARM,
+            accentColor = Color(0xFFFF6B9D),
+            cardBg = Color(0xFFFFE8F0),
+            foodEn = "Orange Carrot",
+            foodHi = "लाल गाजर",
+            funFactEn = "Rabbits hop high with their fluffy tails!",
+            funFactHi = "खरगोश अपने लंबे कान हिलाकर उछलता है!",
+        ),
+        AnimalInfo(
+            id = AnimalId.SNAKE,
+            nameEn = "Snake",
+            nameHi = "सांप",
+            babyNameEn = "Baby Snake",
+            babyNameHi = "नन्हा सांप",
+            soundLabelEn = "Hisss!",
+            soundLabelHi = "फुफकार (हिस)!",
+            category = AnimalCategory.WILD,
+            accentColor = Color(0xFF16A34A),
+            cardBg = Color(0xFFDCFCE7),
+            foodEn = "Sweet Berry",
+            foodHi = "मीठा फल",
+            funFactEn = "Snakes slither smoothly across the grass!",
+            funFactHi = "सांप घास पर लहराते हुए चलता है!",
+        ),
+        AnimalInfo(
+            id = AnimalId.BUTTERFLY,
+            nameEn = "Butterfly",
+            nameHi = "तितली",
+            babyNameEn = "Tiny Butterfly",
+            babyNameHi = "नन्ही तितली",
+            soundLabelEn = "Flutter!",
+            soundLabelHi = "फड़फड़ाहट!",
+            category = AnimalCategory.INSECT,
+            accentColor = Color(0xFF9333EA),
+            cardBg = Color(0xFFF3E8FF),
+            foodEn = "Flower Nectar",
+            foodHi = "फूलों का रस",
+            funFactEn = "Butterflies taste sweet flowers with their feet!",
+            funFactHi = "तितली रंग-बिरंगे फूलों पर उड़ती है!",
+        ),
+        AnimalInfo(
+            id = AnimalId.ANT,
+            nameEn = "Ant",
+            nameHi = "चींटी",
+            babyNameEn = "Tiny Ant",
+            babyNameHi = "नन्ही चींटी",
+            soundLabelEn = "Tip-Tap!",
+            soundLabelHi = "टिक-टिक!",
+            category = AnimalCategory.INSECT,
+            accentColor = Color(0xFFDC2626),
+            cardBg = Color(0xFFFEE2E2),
+            foodEn = "Sugar Crumb",
+            foodHi = "मीठी चीनी",
+            funFactEn = "Ants work together as great little friends!",
+            funFactHi = "चींटियां मिलकर मेहनत से काम करती हैं!",
+        ),
+        AnimalInfo(
+            id = AnimalId.BEE,
+            nameEn = "Bee",
+            nameHi = "मधुमक्खी",
+            babyNameEn = "Baby Bee",
+            babyNameHi = "नन्ही मधुमक्खी",
+            soundLabelEn = "Bzzzz!",
+            soundLabelHi = "भिनभिनाहट!",
+            category = AnimalCategory.INSECT,
+            accentColor = Color(0xFFEAB308),
+            cardBg = Color(0xFFFEF9C3),
+            foodEn = "Golden Honey",
+            foodHi = "मीठा शहद",
+            funFactEn = "Honeybees make sweet golden honey for us!",
+            funFactHi = "मधुमक्खी हमारे लिए मीठा शहद बनाती है!",
+        ),
+    )
+
+    val insects: List<AnimalInfo> = all.filter { it.category == AnimalCategory.INSECT }
+    val friendsGroup: List<AnimalInfo> = listOf(
+        get(AnimalId.LION),
+        get(AnimalId.ELEPHANT),
+        get(AnimalId.DOG),
+        get(AnimalId.CAT),
+        get(AnimalId.PARROT),
+        get(AnimalId.RABBIT),
+    )
+
+    fun get(id: AnimalId): AnimalInfo = all.first { it.id == id }
+
+    fun touchReactionFor(zone: TouchZone, variant: Int = 0): TouchReactionMessage = when (zone) {
+        TouchZone.HEAD -> TouchReactionMessage(
+            textHi = "बचाओ बचाओ!",
+            textEn = "Oh no! Save me!",
+            mood = CharacterMood.HEAD_TAP,
+        )
+        TouchZone.BELLY -> TouchReactionMessage(
+            textHi = "अरे, मैं गिर गया!",
+            textEn = "Oops! I fell down!",
+            mood = CharacterMood.BELLY_FALL,
+        )
+        TouchZone.FEET -> TouchReactionMessage(
+            textHi = "अरे, पकड़ो मुझे!",
+            textEn = "Hey! Catch me!",
+            mood = CharacterMood.FEET_HOP,
+        )
+        TouchZone.BODY -> {
+            val bodyOptions = listOf(
+                TouchReactionMessage(
+                    textHi = "ही ही! गुदगुदी हो रही है!",
+                    textEn = "Hee hee! That tickles!",
+                    mood = CharacterMood.BODY_TICKLE,
+                ),
+                TouchReactionMessage(
+                    textHi = "वाह! बहुत मजा आया!",
+                    textEn = "Yay! That was fun!",
+                    mood = CharacterMood.HAPPY_JUMP,
+                ),
+                TouchReactionMessage(
+                    textHi = "अरे वाह, फिर से खेलो!",
+                    textEn = "Woohoo, play again!",
+                    mood = CharacterMood.BODY_TICKLE,
+                ),
+            )
+            bodyOptions[variant.mod(bodyOptions.size)]
+        }
+    }
+}

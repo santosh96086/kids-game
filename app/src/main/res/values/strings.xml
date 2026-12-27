@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Animal Voice</string>
+    <string name="full_game_title">Animal Voice &amp; Fun Kids Game</string>
+    <string name="tagline_bilingual">Listen • Touch • Repeat • Play!</string>
+    <string name="parent_control_title">Parent Control</string>
+    <string name="developer_name">Santosh Kumar</string>
+    <string name="developer_email">santosh96086@gmail.com</string>
+    <string name="developer_mobile">9798968971</string>
+</resources>
